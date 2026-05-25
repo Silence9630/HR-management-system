@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/attendance.controller');
+const { authRequired, allowRoles } = require('../middleware/auth');
+r.use(authRequired);
+r.post('/check-in', c.checkIn);
+r.post('/check-out', c.checkOut);
+r.get('/me/today', c.myToday);
+r.get('/me', c.myHistory);
+r.get('/', allowRoles('admin','hr'), c.all);
+module.exports = r;
